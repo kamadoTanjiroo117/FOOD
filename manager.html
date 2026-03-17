@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manager Portal | Status</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Antonio:wght@700&family=Archivo+Narrow:wght@500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body { background: #f0f0f5; color: #111; overflow-x: hidden; }
+        .dashboard { padding: 40px; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+        .panel { background: #fff; border-radius: 12px; padding: 30px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+        .panel h2 { color: #ff3333; margin-bottom: 20px; font-size: 2rem; }
+        .nav-bar { display: flex; justify-content: space-between; align-items: center; padding: 20px 40px; background: #fff; border-bottom: 1px solid #ddd; }
+        .nav-bar h1 { color: #111; font-size: 2rem; }
+        .nav-bar a { text-decoration: none; color: #ff3333; font-weight: bold; font-family: 'Antonio', sans-serif; font-size: 1.2rem; }
+        
+        /* Stats */
+        .stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; text-align: center; }
+        .stat-card { background: #f9f9f9; padding: 20px; border-radius: 8px; border: 1px solid #eee; }
+        .stat-card .value { font-size: 2.5rem; font-family: 'Antonio', sans-serif; color: #111; }
+        .stat-card .label { font-size: 0.9rem; color: #666; text-transform: uppercase; font-weight: bold; }
+
+        /* Inventory */
+        .inventory-list { list-style: none; padding: 0; margin: 0; }
+        .inventory-item { display: flex; justify-content: space-between; padding: 15px 0; border-bottom: 1px solid #eee; font-size: 1.1rem; }
+        .inventory-item.low { color: #ff3333; font-weight: bold; }
+
+        /* Feedback */
+        .feedback-item { background: #f9f9f9; padding: 15px; border-radius: 8px; margin-bottom: 15px; border-left: 4px solid #4CAF50;}
+        .feedback-item.bad { border-left-color: #ff3333; }
+        .feedback-header { display: flex; justify-content: space-between; margin-bottom: 5px; font-weight: bold; }
+        
+        .full-width { grid-column: 1 / -1; }
+    </style>
+</head>
+<body>
+
+    <div class="nav-bar">
+        <h1>MANAGER PORTAL</h1>
+        <a href="index.html">&larr; Back to Home</a>
+    </div>
+
+    <div class="dashboard">
+
+        <!-- Orders -->
+        <div class="panel full-width">
+            <h2>Live Order Status</h2>
+            <div class="stat-grid">
+                <div class="stat-card">
+                    <div class="value">12</div>
+                    <div class="label">Pending</div>
+                </div>
+                <div class="stat-card">
+                    <div class="value" style="color:#FFA500;">8</div>
+                    <div class="label">Cooking</div>
+                </div>
+                <div class="stat-card">
+                    <div class="value" style="color:#4CAF50;">45</div>
+                    <div class="label">Delivered Today</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Inventory -->
+        <div class="panel">
+            <h2>Ingredient Inventory</h2>
+            <ul class="inventory-list">
+                <li class="inventory-item"><span>Basmati Rice</span> <span>25 kg</span></li>
+                <li class="inventory-item"><span>Chicken</span> <span>15 kg</span></li>
+                <li class="inventory-item low"><span>Tomatoes</span> <span>2 kg (Low!)</span></li>
+                <li class="inventory-item"><span>Onions</span> <span>10 kg</span></li>
+                <li class="inventory-item low"><span>Saffron</span> <span>5g (Low!)</span></li>
+            </ul>
+        </div>
+
+        <!-- Feedback -->
+        <div class="panel">
+            <h2>Customer Feedback</h2>
+            <div class="feedback-item">
+                <div class="feedback-header"><span>Table 4</span> <span>5 / 5 &starf;</span></div>
+                <p>"The Mutton Biryani was absolutely fantastic! Perfectly spiced."</p>
+            </div>
+            <div class="feedback-item">
+                <div class="feedback-header"><span>Takeaway (John)</span> <span>4 / 5 &starf;</span></div>
+                <p>"Great food, but the delivery took a bit long during peak hours."</p>
+            </div>
+            <div class="feedback-item bad">
+                <div class="feedback-header"><span>Table 12</span> <span>2 / 5 &starf;</span></div>
+                <p>"Pasta Alfredo was a bit too salty today."</p>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>

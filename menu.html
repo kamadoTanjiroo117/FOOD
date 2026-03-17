@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Menu</title>
+
+    <!-- FONTS -->
+    <link href="https://fonts.googleapis.com/css2?family=Antonio:wght@700&family=Archivo+Narrow:wght@500&display=swap"
+        rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Archivo Narrow', sans-serif;
+            background: #f5f5f5;
+        }
+
+        /* HEADER */
+        .menu-header {
+            text-align: center;
+            padding: 60px 20px 20px;
+            background: white;
+        }
+
+        .menu-header .eyebrow {
+            font-size: 0.9rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+
+        .menu-header h1 {
+            font-family: 'Antonio', sans-serif;
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            letter-spacing: -2px;
+            text-transform: uppercase;
+        }
+
+        /* SECTION TITLE */
+        .section-title {
+            font-size: 28px;
+            margin: 30px 40px 10px;
+            color: #ff4d4d;
+            text-transform: uppercase;
+        }
+
+        /* GRID */
+        .dish-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            padding: 20px 40px;
+        }
+
+        /* CARD */
+        .dish-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .dish-card:hover {
+            transform: translateY(-10px) scale(1.03);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .dish-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .dish-card:hover img {
+            transform: scale(1.1);
+        }
+
+        .dish-card h3 {
+            padding: 10px 10px 5px 10px;
+            margin: 0;
+        }
+
+        .dish-card .ingredients {
+            padding: 0 10px 15px;
+            font-size: 0.85rem;
+            color: #666;
+            margin: 0;
+            line-height: 1.4;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="menu-header">
+        <p class="eyebrow">Category</p>
+        <h1 id="title"></h1>
+    </div>
+
+    <div id="dishContainer"></div>
+
+    <script>
+        const DATA = {
+
+            indian: {
+                "Tiffins": [
+                    { name: "IDLY", img: "images/IDLY.jpg", ingredients: "Rice - 2 cups, Urad Dal - 1 cup, Salt" },
+                    { name: "VADA", img: "images/VADA.jpg", ingredients: "Urad Dal - 2 cups, Green Chilies, Oil - for frying" },
+                    { name: "PLAIN DOSA", img: "images/DOSA.jpg", ingredients: "Rice - 3 cups, Urad Dal - 1 cup, Oil" },
+                    { name: "MASALA DOSA", img: "images/MASALA DOSA.jpg", ingredients: "Rice - 3 cups, Potato - 2 pcs, Urad Dal - 1 cup" },
+                    { name: "BUTTER DOSA", img: "images/BUTTER DOSA.jpg", ingredients: "Rice - 3 cups, Butter - 2 tbsp, Urad Dal - 1 cup" },
+                    { name: "RAVA DOSA", img: "images/rava.jpg", ingredients: "Semolina - 1 cup, Rice Flour - ½ cup, Cumin" },
+                    { name: "PESARATTU", img: "images/pesarattu.jpg", ingredients: "Green Gram - 2 cups, Rice - 2 tbsp, Ginger" },
+                    { name: "UPMA", img: "images/UPMA.jpg", ingredients: "Semolina - 1 cup, Water - 3 cups, Veggies" },
+                    { name: "CHOLE BHATURE", img: "https://images.unsplash.com/photo-1626132647523-66f55fc0eb5b?w=500&auto=format&fit=crop&q=60", ingredients: "Chickpeas - 1 cup, Maida - 2 cups, Spices" },
+                    { name: "POORI BHAJI", img: "https://images.unsplash.com/photo-1606491956689-2ea866880c84?w=500&auto=format&fit=crop&q=60", ingredients: "Wheat Flour - 2 cups, Oil - for frying, Potato Curry" }
+                ],
+
+                "Main Course": [
+                    { name: "CHICKEN BIRYANI", img: "images/CHICKEN BIRYANI.jpg", ingredients: "Chicken - 500g, Basmati Rice - 2 cups, Spices" },
+                    { name: "MUTTON BIRYANI", img: "images/MUTTON BIRYANI.jpg", ingredients: "Mutton - 500g, Basmati Rice - 2 cups, Spices" },
+                    { name: "VEG BIRYANI", img: "images/VEG BIRYANI.jpg", ingredients: "Mixed Veggies - 200g, Basmati Rice - 2 cups, Spices" },
+                    { name: "PRAWNS BIRYANI", img: "images/PRAWNS BIRYANI.jpg", ingredients: "Prawns - 500g, Basmati Rice - 2 cups, Spices" },
+                    { name: "ULAVACHARU BIRYANI", img: "images/ULAVACHARU BIRYANI.jpg", ingredients: "Horse Gram - 1 cup, Basmati Rice - 2 cups, Spices" },
+                    { name: "PANEER BIRYANI", img: "images/PANEER BIRYANI.jpg", ingredients: "Paneer - 250g, Basmati Rice - 2 cups, Spices" },
+                ],
+                "Curries": [
+                    { name: "BUTTER CHICKEN", img: "images/BUTTER CHICKEN.jpg", ingredients: "Chicken - 500g, Butter - 50g, Tomato Puree - 1 cup" },
+                    { name: "CHICKEN CURRY", img: "images/chicken_curry.jpg", ingredients: "Chicken - 500g, Onions - 2 pcs, Spices" },
+                    { name: "MUTTON CURRY", img: "images/mutton_curry.jpg", ingredients: "Mutton - 500g, Onions - 3 pcs, Spices" },
+                    { name: "PALAK PANEER", img: "https://images.unsplash.com/photo-1601050690117-94f5f6af8bdc?w=500&auto=format&fit=crop&q=60", ingredients: "Spinach - 2 cups, Paneer - 200g, Spices" },
+                    { name: "DAL MAKHANI", img: "https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=500&auto=format&fit=crop&q=60", ingredients: "Black Lentils - 1 cup, Butter - 3 tbsp, Cream" }
+                ],
+
+                "Breads": [
+                    { name: "BUTTER NAAN", img: "images/BUTTER NAAN.jpg", ingredients: "Maida - 2 cups, Butter - 2 tbsp, Yeast" },
+                    { name: "GARLIC NAAN", img: "images/GARLIC NAAN.jpg", ingredients: "Maida - 2 cups, Garlic - 2 cloves, Yeast" },
+                    { name: "ROTI", img: "images/ROTI.jpg", ingredients: "Wheat Flour - 2 cups, Water - 1 cup, Salt" },
+                    { name: "PARATHA", img: "images/paratha.jpg", ingredients: "Wheat Flour - 2 cups, Butter/Ghee - 2 tbsp" },
+                    { name: "LACCHA PARATHA", img: "images/laccha.jpg", ingredients: "Maida - 2 cups, Ghee - 3 tbsp, Salt" }
+                ],
+
+                "Street Food & Snacks": [
+                    { name: "SAMOSA", img: "https://images.unsplash.com/photo-1601050690597-df0568f70950?w=500&auto=format&fit=crop&q=60", ingredients: "Potatoes - 2, Flour - 1 cup, Peas, Spices" },
+                    { name: "PANI PURI", img: "https://images.unsplash.com/photo-1601925260368-ae2f83cf8b7f?w=500&auto=format&fit=crop&q=60", ingredients: "Puri - 10, Mint Water, Potatoes, Tamarind Chutney" },
+                    { name: "VADA PAV", img: "https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?w=500&auto=format&fit=crop&q=60", ingredients: "Pav Bread - 2, Potato Patty, Chutney, Spices" }
+                ],
+
+                "Desserts": [
+                    { name: "GULAB JAMUN", img: "https://images.unsplash.com/photo-1599598425947-3300262149b1?w=500&auto=format&fit=crop&q=60", ingredients: "Milk Powder - 1 cup, Sugar Syrup, Ghee" },
+                    { name: "RASGULLA", img: "https://images.unsplash.com/photo-1605197136124-baca88a7c2e0?w=500&auto=format&fit=crop&q=60", ingredients: "Chenna (Paneer) - 1 cup, Sugar Syrup, Rose Water" },
+                    { name: "JALEBI", img: "https://images.unsplash.com/photo-1681285322971-ceb5e098df24?w=500&auto=format&fit=crop&q=60", ingredients: "Maida - 1 cup, Sugar - 1 cup, Saffron" }
+                ]
+            },
+
+            japanese: {
+                "Noodles & Rice": [
+                    { name: "RAMEN", img: "images/ramen.jpg", ingredients: "Ramen Noodles - 1 pack, Broth - 2 cups, Egg - 1" },
+                    { name: "UDON", img: "images/udon.jpg", ingredients: "Udon Noodles - 1 pack, Broth - 2 cups, Green Onion" },
+                    { name: "SOBA", img: "images/soba.jpg", ingredients: "Buckwheat Noodles - 1 pack, Soy Sauce - 2 tbsp, Wasabi" },
+                    { name: "FRIED RICE", img: "images/friedrice.jpg", ingredients: "Cooked Rice - 2 cups, Eggs - 2, Veggies - 1 cup" },
+                    { name: "ONIGIRI", img: "images/onigiri.jpg", ingredients: "Sushi Rice - 1 cup, Nori - 1 sheet, Filling" }
+                ],
+
+                "Main Dishes": [
+                    { name: "SUSHI", img: "images/sushi.jpg", ingredients: "Sushi Rice - 2 cups, Nori, Raw Fish/Veggies" },
+                    { name: "TEMPURA", img: "images/tempura.jpg", ingredients: "Prawns/Veggies, Tempura Batter - 1 cup, Oil" },
+                    { name: "KATSU CURRY", img: "images/katsu.jpg", ingredients: "Pork/Chicken Cutlet, Curry Sauce, Rice" },
+                    { name: "TERIYAKI CHICKEN", img: "images/teriyaki.jpg", ingredients: "Chicken - 300g, Teriyaki Sauce - ¼ cup" },
+                    { name: "SHABU SHABU", img: "images/shabu.jpg", ingredients: "Thinly Sliced Meat, Veggies, Broth" },
+                    { name: "TONKATSU", img: "images/tonkatsu.jpg", ingredients: "Pork Loin - 200g, Panko Breadcrumbs, Oil" }
+                ],
+
+                "Street Food": [
+                    { name: "TAKOYAKI", img: "images/takoyaki.jpg", ingredients: "Octopus - 100g, Batter, Bonito Flakes" },
+                    { name: "OKONOMIYAKI", img: "images/okonomiyaki.jpg", ingredients: "Cabbage - 2 cups, Batter, Pork Belly" },
+                    { name: "GYOZA", img: "images/gyoza.jpg", ingredients: "Minced Pork - 200g, Cabbage, Wrappers" },
+                    { name: "YAKITORI", img: "images/yakitori.jpg", ingredients: "Chicken Thigh - 300g, Green Onion, Glaze" }
+                ],
+
+                "Soups & Desserts": [
+                    { name: "MISO SOUP", img: "images/miso.jpg", ingredients: "Miso Paste - 2 tbsp, Tofu - 100g, Dashi" },
+                    { name: "MATCHA CAKE", img: "images/matcha.jpg", ingredients: "Matcha Powder - 2 tbsp, Flour - 1 cup, Sugar" },
+                    { name: "MOCHI", img: "images/mochi.jpg", ingredients: "Glutinous Rice Flour - 1 cup, Sweet Filling" }
+                ]
+            },
+
+            continental: {
+                "Breakfast": [
+                    { name: "PANCAKES", img: "images/pancakes.jpg", ingredients: "Flour - 1 cup, Milk - 1 cup, Egg - 1, Syrup" },
+                    { name: "WAFFLES", img: "images/waffles.jpg", ingredients: "Flour - 1 cup, Milk - 1 cup, Butter - 2 tbsp" },
+                    { name: "OMELETTE", img: "images/omelette.jpg", ingredients: "Eggs - 3, Cheese - ¼ cup, Veggies" },
+                    { name: "TOAST", img: "images/toast.jpg", ingredients: "Bread - 2 slices, Butter - 1 tbsp, Jam" }
+                ],
+
+                "Main Course": [
+                    { name: "PASTA ALFREDO", img: "images/alfredo.jpg", ingredients: "Pasta - 200g, Heavy Cream - 1 cup, Parmesan" },
+                    { name: "SPAGHETTI", img: "images/spaghetti.jpg", ingredients: "Spaghetti - 200g, Tomato Sauce - 1 cup" },
+                    { name: "LASAGNA", img: "images/lasagna.jpg", ingredients: "Lasagna Sheets, Minced Meat/Veg, Cheese" },
+                    { name: "PIZZA", img: "images/pizza.jpg", ingredients: "Pizza Dough - 1 base, Tomato Sauce, Mozzarella" },
+                    { name: "STEAK", img: "images/steak.jpg", ingredients: "Beef Steak - 250g, Butter, Garlic, Herbs" },
+                    { name: "GRILLED CHICKEN", img: "images/grilled.jpg", ingredients: "Chicken Breast - 200g, Olive Oil, Spices" }
+                ],
+
+                "Snacks": [
+                    { name: "BURGER", img: "images/burger.jpg", ingredients: "Burger Bun, Meat/Veg Patty, Lettuce, Cheese" },
+                    { name: "FRIES", img: "images/fries.jpg", ingredients: "Potatoes - 2 large, Oil - for frying, Salt" },
+                    { name: "GARLIC BREAD", img: "images/garlicbread.jpg", ingredients: "Baguette, Garlic Butter - 3 tbsp, Cheese" },
+                    { name: "SANDWICH", img: "images/sandwich.jpg", ingredients: "Bread - 2 slices, Ham/Cheese/Veg, Mayo" }
+                ],
+
+                "Soups & Salads": [
+                    { name: "CAESAR SALAD", img: "images/caesar.jpg", ingredients: "Romaine Lettuce, Croutons, Caesar Dressing" },
+                    { name: "MUSHROOM SOUP", img: "images/mushroom.jpg", ingredients: "Mushrooms - 200g, Cream - ½ cup, Broth" },
+                    { name: "VEG SALAD", img: "images/salad.jpg", ingredients: "Mixed Greens, Cherry Tomatoes, Vinaigrette" }
+                ],
+
+                "Desserts": [
+                    { name: "BROWNIE", img: "images/brownie.jpg", ingredients: "Chocolate - 100g, Flour - ½ cup, Sugar" },
+                    { name: "ICE CREAM", img: "images/icecream.jpg", ingredients: "Milk - 1 cup, Heavy Cream - 1 cup, Sugar" },
+                    { name: "CHEESECAKE", img: "images/cheesecake.jpg", ingredients: "Cream Cheese - 200g, Biscuit Base, Sugar" }
+                ]
+            }
+
+        };
+
+        // GET CATEGORY
+        const params = new URLSearchParams(window.location.search);
+        const category = params.get("category");
+
+        const title = document.getElementById("title");
+        const container = document.getElementById("dishContainer");
+
+        // CHECK
+        if (!category || !DATA[category]) {
+            title.innerText = "Invalid Category ❌";
+        } else {
+            title.innerText = category.toUpperCase() + " MENU";
+
+            const categoryData = DATA[category];
+
+            for (let section in categoryData) {
+
+                // SECTION TITLE
+                const sectionTitle = document.createElement("h2");
+                sectionTitle.className = "section-title";
+                sectionTitle.innerText = section;
+                container.appendChild(sectionTitle);
+
+                // GRID
+                const grid = document.createElement("div");
+                grid.className = "dish-grid";
+
+                categoryData[section].forEach(dish => {
+                    const card = document.createElement("div");
+                    card.className = "dish-card";
+
+                    card.innerHTML = `
+        <img src="${dish.img}" alt="${dish.name}">
+        <h3>${dish.name}</h3>
+        <p class="ingredients">${dish.ingredients || 'Ingredients not available'}</p>
+      `;
+
+                    grid.appendChild(card);
+                });
+
+                container.appendChild(grid);
+            }
+        }
+    </script>
+
+</body>
+
+</html>
